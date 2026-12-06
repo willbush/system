@@ -21,33 +21,6 @@
 
   modules.services.openrgb.enable = true;
 
-  # UMC204HD probe loop since 7.2.10. Rebuilds only sound/usb so the kernel
-  # stays cached.
-  # TODO: drop once this fix lands in stable (the build fails then):
-  # https://lore.kernel.org/all/20261019102347.2425406-1-tiwai@suse.de/
-  boot.extraModulePackages =
-    let
-      inherit (config.boot.kernelPackages) kernel kernelModuleMakeFlags;
-    in
-    [
-      (kernel.stdenv.mkDerivation {
-        pname = "snd-usb-audio-behringer";
-        inherit (kernel) version src;
-        patches = [ ./patches/behringer-boot-quirk-skip-umc.patch ];
-        nativeBuildInputs = kernel.moduleBuildDependencies;
-        makeFlags = kernelModuleMakeFlags ++ [
-          "-C"
-          "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-          "M=$(PWD)/sound/usb"
-          "INSTALL_MOD_PATH=$(out)"
-        ];
-        installFlags = [ "INSTALL_MOD_STRIP=1" ];
-        enableParallelBuilding = true;
-        buildFlags = [ "modules" ];
-        installTargets = [ "modules_install" ];
-      })
-    ];
-
   # No SATA drives. Probing the empty ports delays the keyboard at the LUKS prompt.
   boot.blacklistedKernelModules = [ "ahci" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
