@@ -100,7 +100,7 @@ in
     ncpamixer # mixer for PulseAudio inspired by pavucontrol
     nethogs
     nix-inspect
-    nvtopPackages.amd
+    nvtop
     viddy # Modern watch command
     zenith
 
