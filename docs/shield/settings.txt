@@ -1,0 +1,10 @@
+# Android settings shield.fish manages on the Shield TV.
+#
+# namespace  key  value  stock
+#
+# `apply` writes value, `restore` writes stock.
+
+# Half-length animations make the UI and remote feel snappier.
+global  window_animation_scale      0.5  1.0
+global  transition_animation_scale  0.5  1.0
+global  animator_duration_scale     0.5  1.0

@@ -1,0 +1,70 @@
+# Packages kept disabled on the NVIDIA Shield TV (2019 tube, codename sif,
+# 2 GB RAM, Android 11, build RQ1A.210105.003.7825199_4387.0822).
+#
+# One package per line. Everything after a # is a comment. shield.fish reads
+# this file: `apply` runs `pm disable-user` on each line, `restore` runs
+# `pm enable`. Nothing is uninstalled. To keep a package, comment its line
+# out and run `restore` for it by hand (see readme.md).
+#
+# Mostly taken from examples/nvidia-shield-tv-2019/debloat.txt in
+# https://cleanyour.tv/, checked against this unit on 2026-12-05. "running"
+# marks the ones that had a live process that day. The rest were idle, so
+# disabling them is tidiness, not memory.
+
+# Disabled on 2026-12-02
+com.google.android.tvlauncher          # stock launcher. Off so Projectivy is the only Home app
+com.google.android.katniss             # Google Assistant, about 80 MB. No voice use here
+com.google.android.tvrecommendations   # sponsored rows on the stock home, about 18 MB
+
+# NVIDIA telemetry, feedback and factory tests
+com.nvidia.stats                       # usage statistics. running, 20 MB
+com.nvidia.feedback                    # crash reports and the feedback form. running, 8 MB
+com.nvidia.diagtools                   # log collector. Re-enable if NVIDIA support asks for logs
+com.nvidia.shield.registration         # product registration
+com.nvidia.developerwidget             # developer widget service
+com.nvidia.tegraprofiler.security      # Tegra profiler permissions
+com.nvidia.factorysyschecker           # factory test
+com.nvidia.factory                     # factory test mode
+com.nvidia.inputviewer                 # input test viewer
+
+# Promos and auto-installs
+android.autoinstalls.config.nvidia     # Play auto-installs of partner apps
+com.nvidia.shield.welcome              # first-run promo
+com.nvidia.factorybundling             # accessory bundle offers
+com.nvidia.shield.beta                 # beta programme
+com.nvidia.shieldbeta                  # beta programme. running, 7 MB
+
+# NVIDIA gaming leftovers
+com.nvidia.tegrazone3                  # "NVIDIA Games" app and row. Moonlight and GeForce NOW are separate
+
+# Preloaded apps and services nobody here uses
+com.android.gallery3d                  # legacy photo viewer
+com.nvidia.shield.nas                  # Shield as network storage
+com.nvidia.shield.smbserver            # "Transfer files over local network" SMB share. running
+com.nvidia.shield.smbauth              # SMB share authentication
+com.google.android.apps.nbu.smartconnect.tv  # Google data-saver VPN
+com.google.android.tv                  # Live Channels. running, 15 MB. Re-enable for a network tuner
+
+# Remote control from other devices. Not in the cleanyour.tv list, which
+# keeps both, so these two are our own call. The Bluetooth remote does not
+# go through them.
+com.nvidia.shield.ask                  # Alexa and Google Home control. running, 5 MB
+com.nvidia.shield.remote.server        # SHIELD TV phone remote app. Persistent, so an empty 4 MB process still starts at boot
+
+# Idle stubs
+com.android.dynsystem                  # Dynamic System Updates (GSI loader)
+com.android.hotspot2.osulogin          # Passpoint hotspot sign-in
+com.android.bluetoothmidiservice       # Bluetooth MIDI
+com.android.cts.ctsshim                # CTS test shim
+com.android.cts.priv.ctsshim           # CTS test shim
+com.google.android.onetimeinitializer  # runs once at first boot
+com.android.wallpaperbackup            # wallpaper backup agent
+
+# Deliberately left enabled
+# com.google.android.backdrop          # Ambient mode. It is the screensaver in use. Pick another first
+# com.google.android.apps.mediashell   # Chromecast built-in. VLC on the phone casts through it
+# com.nvidia.ota                       # firmware updates
+# com.nvidia.NvCPLUpdater              # control-panel updater, goes with the above
+# com.nvidia.KeyComboOta               # OTA key combo, goes with the above
+# com.google.android.speech.pumpkin    # on-device speech
+# com.netflix.ninja                    # not Netflix here but the mute-button stub, see readme.md
