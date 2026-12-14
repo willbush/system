@@ -121,6 +121,10 @@
           mode = "0700";
         }
         {
+          directory = ".config/ForeverProfiteer";
+          mode = "0700";
+        }
+        {
           directory = ".config/rbw";
           mode = "0700";
         }
