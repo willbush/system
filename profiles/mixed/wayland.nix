@@ -79,7 +79,7 @@ in
       + builtins.readFile ../../configs/waybar/style.css;
       settings.main = {
         position = "top";
-        # hyprland/workspaces clicks send legacy hyprctl syntax, which the lua config rejects
+        # hyprland/workspaces makes Hyprland run lspci on its main thread at the first click (Waybar #5421)
         modules-left = [ "ext/workspaces" ];
         modules-center = [ "hyprland/window" ];
         modules-right = [
@@ -132,7 +132,7 @@ in
           format = "disk: {percentage_used}%";
           tooltip-format = "{path}: {specific_used:0.2f}GB used / {specific_free:0.2f}GB free";
           unit = "GB";
-          path = "/nix";
+          paths = [ "/nix" ];
           interval = 30;
           states = {
             warning = 80;
